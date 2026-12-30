@@ -26,3 +26,7 @@ export const createMovieSchema = z.object({
 
 
 export const updateMovieSchema = createMovieSchema.partial();
+
+export type CreateMovieDTO = z.infer<typeof createMovieSchema>;
+
+export type UpdateMovieDTO = z.infer<typeof updateMovieSchema>;

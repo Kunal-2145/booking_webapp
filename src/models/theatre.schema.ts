@@ -18,19 +18,16 @@ const theatreSchema = new Schema<ITheatre>(
             required: true,
             trim: true
         },
-
         location: {
             type: String,
             required: true,
             trim: true
         },
-
         city: {
             type: String,
             required: true,
             trim: true
         },
-
         address: {
             type: String,
             required: true,
@@ -46,12 +43,10 @@ const theatreSchema = new Schema<ITheatre>(
             required: true,
             min: 1
         },
-
         facilities: {
             type: [String],
             default: []
         },
-
         isActive: {
             type: Boolean,
             default: true
