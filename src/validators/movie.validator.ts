@@ -24,5 +24,5 @@ export const createMovieSchema = z.object({
     certificate: z.enum(["U", "UA", "A", "S"])
 });
 
-// For PATCH requests, all fields become optional
+
 export const updateMovieSchema = createMovieSchema.partial();
