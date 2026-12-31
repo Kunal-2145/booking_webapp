@@ -1,7 +1,7 @@
 
 import { z } from "zod";
 
-export const createShowSchema = z.object({
+const showBaseSchema = z.object({
     movieId: z.string().regex(/^[0-9a-fA-F]{24}$/, {
         message: "Invalid movie ID"
     }),
@@ -17,7 +17,9 @@ export const createShowSchema = z.object({
     price: z.number().min(0),
 
     isActive: z.boolean().default(true)
-}).refine(
+});
+
+export const createShowSchema = showBaseSchema.refine(
     (data) => data.endTime > data.startTime,
     {
         message: "End time must be after start time",
@@ -25,7 +27,7 @@ export const createShowSchema = z.object({
     }
 );
 
-export const updateShowSchema = createShowSchema
+export const updateShowSchema = showBaseSchema
     .omit({
         movieId: true,
         screenId: true
